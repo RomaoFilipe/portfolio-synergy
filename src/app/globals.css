@@ -1,26 +1,98 @@
+/* Tailwind v4 deve vir primeiro */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { color-scheme: dark; }
+html, body { @apply bg-slate-950 text-slate-100 scroll-smooth antialiased; font-family: "Inter", sans-serif; }
+/* … */
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-slate-950 text-slate-100 scroll-smooth antialiased;
+  font-family: "Inter", sans-serif;
+}
+
+* { @apply transition-colors duration-200; }
+
+/* =============================== */
+/* ======= CUSTOM CLASSES ======== */
+/* =============================== */
+
+/* hover magnético leve */
+.magnetic { 
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+.magnetic:hover { transform: translateY(-3px); }
+
+/* glow em botões principais */
+.glow { box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.6); }
+
+/* divisores */
+.section-divider { @apply border-t border-white/10 my-12; }
+
+/* partículas simples */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+.particle {
+  @apply absolute rounded-full bg-emerald-500/20 blur-md;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* fade-in util */
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.6s forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* grelha de pontos (dark) */
+.bg-dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* “neon-outline” em hover */
+.neon-outline { position: relative; overflow: hidden; }
+.neon-outline::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(180, 255, 120, 0.4);
+  box-shadow: 0 0 40px -10px rgba(180, 255, 120, 0.55);
+  opacity: 0; transition: opacity .25s ease;
+  pointer-events: none;
+}
+.neon-outline:hover::after { opacity: 1; }
+
+/* tilt sutil */
+.tilt { will-change: transform; }
+.tilt:hover { transform: perspective(800px) rotateX(4deg) rotateY(-4deg); }
+
+/* =============================== */
+/* ======= SCROLLBARS ============ */
+/* =============================== */
+
+/* WebKit */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #10b981, #0ea5e9);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: #10b981 transparent; }
+
+/* =============================== */
+/* === REDUZIR ANIMAÇÕES (A11y) == */
+/* =============================== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }

@@ -1,0 +1,24 @@
+import Image from "next/image";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen grid place-items-center bg-white dark:bg-neutral-950">
+      <div className="text-center">
+        <Image
+          src="/next.svg"
+          alt="Next.js logo"
+          width={120}
+          height={24}
+          priority
+          className="mx-auto dark:invert"
+        />
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight">
+          Portfolio Synergy
+        </h1>
+        <p className="mt-2 text-sm opacity-70">
+          Next.js + Supabase • edita <code>src/app/page.tsx</code> para começar.
+        </p>
+      </div>
+    </main>
+  );
+}
