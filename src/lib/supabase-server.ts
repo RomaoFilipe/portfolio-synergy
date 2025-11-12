@@ -20,3 +20,8 @@ export async function createSupabaseServer() {
     }
   );
 }
+
+// Alias para compatibilidade com os imports do dashboard
+export async function supabaseServer() {
+  return createSupabaseServer();
+}

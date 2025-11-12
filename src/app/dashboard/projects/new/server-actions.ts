@@ -1,6 +1,6 @@
 // app/dashboard/projects/new/server-actions.ts
 "use server";
-import { supabaseServer } from "@/lib/supabase";
+import { createSupabaseServer } from "@/lib/supabase-server";
 import { redirect } from "next/navigation";
 
 export async function createProjectAction(formData: FormData) {

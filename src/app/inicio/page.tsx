@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 // Se já tiveres componentes locais, remove estes inline e faz import
 // import NavBar from "@/components/NavBar";
@@ -21,36 +23,121 @@ function SkipLink() {
 }
 
 function NavBar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { href: "/inicio", label: "Início" },
+    { href: "/portfolio", label: "Portfólio" },
+    { href: "/tasks", label: "Task" },
+    { href: "/cv", label: "CV" },
+    { href: "/sobre", label: "Sobre" },
+    { href: "/contacto", label: "Contacto", cta: true },
+  ];
+
+  const isActive = (href: string) => {
+    if (href === "/inicio") return pathname === "/inicio";
+    return pathname?.startsWith(href);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur supports-[backdrop-filter]:backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="font-semibold tracking-tight">
+        <Link href="/inicio" className="font-semibold tracking-tight">
           Portfolio <span className="text-emerald-400">Synergy</span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
+
+        {/* Desktop menu */}
+        <nav className="hidden items-center gap-1 text-sm md:flex">
+          {links.map((l) => (
+            l.cta ? (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-xl bg-emerald-500 px-3 py-1.5 font-medium text-slate-900 outline-none transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={
+                  "rounded-xl px-3 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-emerald-400/60 " +
+                  (isActive(l.href) ? "bg-white/10 opacity-100" : "opacity-80 hover:opacity-100")
+                }
+                aria-current={isActive(l.href) ? "page" : undefined}
+              >
+                {l.label}
+              </Link>
+            )
+          ))}
+
+          {/* Login button */}
           <Link
-            href="/portfolio"
-            className="rounded-xl px-3 py-1.5 opacity-80 outline-none transition hover:opacity-100 focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+            href="/auth/login"
+            className={
+              "ml-2 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-sm outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-400/60 " +
+              (isActive("/auth/login") ? "bg-white/10" : "")
+            }
           >
-            Portfólio
-          </Link>
-          <Link
-            href="/sobre"
-            className="rounded-xl px-3 py-1.5 opacity-80 outline-none transition hover:opacity-100 focus-visible:ring-2 focus-visible:ring-emerald-400/60"
-          >
-            Sobre
-          </Link>
-          <Link
-            href="/contacto"
-            className="rounded-xl bg-emerald-500 px-3 py-1.5 font-medium text-slate-900 outline-none transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/60"
-          >
-            Contacto
+            Login
           </Link>
         </nav>
+
+        {/* Mobile toggler */}
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 md:hidden"
+          aria-label="Abrir menu"
+          aria-expanded={open}
+        >
+          <div className="h-3.5 w-4">
+            <span className="block h-[2px] w-full bg-white" />
+            <span className="mt-1 block h-[2px] w-3/4 bg-white" />
+            <span className="mt-1 block h-[2px] w-1/2 bg-white" />
+          </div>
+        </button>
       </div>
+
+      {/* Mobile menu drawer */}
+      {open && (
+        <div className="md:hidden">
+          <nav className="mx-auto max-w-6xl px-6 pb-4">
+            <ul className="space-y-2">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={
+                      "block rounded-xl px-3 py-2 text-sm transition " +
+                      (isActive(l.href) ? "bg-white/10" : "hover:bg-white/5")
+                    }
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/auth/login"
+                  onClick={() => setOpen(false)}
+                  className={
+                    "block rounded-xl px-3 py-2 text-sm transition border border-white/10 bg-white/5 text-center"
+                  }
+                >
+                  Login
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
+
 
 // Aurora/Glow simples e barato (sem WebGL)
 function AuroraBackground() {
